@@ -13,9 +13,13 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.example.todoapp.model.TodoItem
 
 @Composable
-fun TodoItem(){
+fun TodoItem(
+    todo: TodoItem,
+    handleToggle : (TodoItem) -> Unit,
+){
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
@@ -28,10 +32,12 @@ fun TodoItem(){
                 verticalAlignment = Alignment.CenterVertically
             ){
                 AppRadioButton (
-                    selected = true,
-                    onClick = {}
+                    selected = todo.isCompleted,
+                    onClick = {
+                        handleToggle(todo)
+                    }
                 )
-                Text(text = "Buy groceries")
+                Text(text = todo.title)
             }
 
             Row() {
@@ -52,5 +58,10 @@ fun TodoItem(){
 @Preview(showBackground = true)
 @Composable
 fun TodoItemPreview(){
-    TodoItem()
+    TodoItem(
+        todo = TodoItem(1, "Buy groceries", false),
+        handleToggle = { todo ->
+            print(todo)
+        }
+    )
 }
