@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.todoapp.data.TodoSampleData
+import com.example.todoapp.ui.components.AddNewTodo
 import com.example.todoapp.ui.components.BottomSheetModal
 import com.example.todoapp.ui.components.FabButton
 import com.example.todoapp.ui.components.TodoItem
@@ -27,9 +28,14 @@ import com.example.todoapp.ui.theme.TodoAppTheme
 @Composable
 fun TodoScreen(){
     var openBottomSheet by remember { mutableStateOf(false) }
+    var text by remember { mutableStateOf("") }
 
     fun handleOpenBottomSheet(){
         openBottomSheet = !openBottomSheet
+    }
+
+    fun onChangeText(newText: String){
+        text = newText
     }
     Scaffold(modifier = Modifier.fillMaxSize(),
         floatingActionButton = {
@@ -53,7 +59,15 @@ fun TodoScreen(){
 
         BottomSheetModal(
             openBottomSheet = openBottomSheet,
-            onDismiss = { handleOpenBottomSheet() }
+            onDismiss = { handleOpenBottomSheet() },
+            content = {
+                AddNewTodo(
+                    text = text,
+                    onChangeText= {
+                        onChangeText(it)
+                    }
+                )
+            }
         )
     }
 }
