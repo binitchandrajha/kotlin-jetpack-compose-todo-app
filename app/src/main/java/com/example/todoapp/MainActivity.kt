@@ -11,21 +11,31 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.todoapp.data.TodoSampleData
+import com.example.todoapp.ui.components.BottomSheetModal
 import com.example.todoapp.ui.components.FabButton
 import com.example.todoapp.ui.components.TodoItem
 import com.example.todoapp.ui.theme.TodoAppTheme
 
 @Composable
 fun TodoScreen(){
+    var openBottomSheet by remember { mutableStateOf(false) }
+
+    fun handleOpenBottomSheet(){
+        openBottomSheet = !openBottomSheet
+    }
     Scaffold(modifier = Modifier.fillMaxSize(),
         floatingActionButton = {
             FabButton(
                 onClick = {
-                    println("Fab Button Clicked....")
+                    handleOpenBottomSheet()
                 },
                 modifier = Modifier.padding(bottom = 32.dp, end = 16.dp)
             )
@@ -40,6 +50,11 @@ fun TodoScreen(){
                 }
             }
         }
+
+        BottomSheetModal(
+            openBottomSheet = openBottomSheet,
+            onDismiss = { handleOpenBottomSheet() }
+        )
     }
 }
 
