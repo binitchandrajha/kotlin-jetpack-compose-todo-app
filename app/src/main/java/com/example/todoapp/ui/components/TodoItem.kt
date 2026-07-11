@@ -22,6 +22,7 @@ import com.example.todoapp.model.TodoItem
 fun TodoItem(
     todo: TodoItem,
     handleToggle : (TodoItem) -> Unit,
+    onDelete: (TodoItem) -> Unit = {},
 ){
     Card(
         modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
@@ -53,7 +54,8 @@ fun TodoItem(
                AppIcon(
                    icon = Icons.Default.Delete,
                    contentDescription = "Delete",
-                   tint = Color.Red
+                   tint = Color.Red,
+                   onClick = { onDelete(todo) }
                )
                 AppIcon(
                     icon = Icons.Default.Edit,

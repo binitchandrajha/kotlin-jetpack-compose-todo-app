@@ -17,7 +17,9 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun AddNewTodo(
     text: String,
-    onChangeText: (String) -> Unit = {}
+    onChangeText: (String) -> Unit = {},
+    onAdd: () -> Unit = {},
+    onCancel: () -> Unit = {}
 ){
     Column(
         modifier = Modifier.padding(16.dp)
@@ -40,14 +42,14 @@ fun AddNewTodo(
 
         PrimaryButton(
             text = "Add",
-            onClick = {}
+            onClick = onAdd
         )
         Spacer(modifier = Modifier.size(16.dp))
 
         PrimaryButton(
             text = "Cancel",
             isPrimary = false,
-            onClick = {}
+            onClick = onCancel
         )
     }
 }

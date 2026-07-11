@@ -20,7 +20,7 @@ fun PrimaryButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    isPrimary: Boolean = true
+    isPrimary: Boolean = true,
 ) {
     if (isPrimary) {
         Button(
