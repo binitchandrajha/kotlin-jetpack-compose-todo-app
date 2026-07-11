@@ -14,8 +14,17 @@ fun AppIcon(
     icon: ImageVector,
     contentDescription: String,
     tint: Color = Color.Blue,
-    onClick: () -> Unit = {}
+    onClick: () -> Unit = {},
+    onlyIcon: Boolean = false
 ){
+    if(onlyIcon){
+        Icon(
+            imageVector = icon,
+            contentDescription = contentDescription,
+            tint = tint
+        )
+        return
+    }
     IconButton(onClick = onClick) {
         Icon(
             imageVector = icon,
