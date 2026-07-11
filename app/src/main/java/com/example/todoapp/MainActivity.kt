@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.example.todoapp.data.TodoSampleData
 import com.example.todoapp.ui.components.TodoItem
 import com.example.todoapp.ui.theme.TodoAppTheme
@@ -26,7 +27,7 @@ class MainActivity : ComponentActivity() {
             TodoAppTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Column(
-                        modifier = Modifier.padding(innerPadding)
+                        modifier = Modifier.padding(innerPadding).padding(16.dp)
                     ) {
                         LazyColumn() {
                             items(TodoSampleData.todoList) { todo ->
@@ -40,18 +41,20 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
     TodoAppTheme {
-        Greeting("Android")
+        Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+            Column(
+                modifier = Modifier.padding(innerPadding).padding(16.dp)
+            ) {
+                LazyColumn() {
+                    items(TodoSampleData.todoList) { todo ->
+                        TodoItem(todo, handleToggle = { todoItem -> print(todoItem)})
+                    }
+                }
+            }
+        }
     }
 }
